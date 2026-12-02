@@ -219,23 +219,35 @@
     document.querySelectorAll('#mainTabsNav .tab-btn').forEach((btn) => {
       const isActive = btn.dataset.tab === tabId;
       const isPps = btn.dataset.tab === 'pps';
+      const isDocs = btn.dataset.tab === 'documentacion';
       btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
       if (isActive) {
-        const activeBg = isPps ? 'bg-teal-600 text-white shadow-sm' : 'bg-facet-500 text-white shadow-sm';
+        const activeBg = isPps
+          ? 'bg-teal-600 text-white shadow-sm'
+          : isDocs
+          ? 'bg-indigo-600 text-white shadow-sm'
+          : 'bg-facet-500 text-white shadow-sm';
         btn.className = `tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 ${activeBg}`;
       } else {
         const idleCls = isPps
           ? 'text-teal-700 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/40 hover:bg-teal-100 dark:hover:bg-teal-900/60'
+          : isDocs
+          ? 'text-indigo-700 dark:text-indigo-300 bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/60'
           : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800';
         btn.className = `tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 ${idleCls}`;
       }
     });
 
+    document.body.classList.remove(
+      'bg-slate-50', 'dark:bg-slate-950',
+      'bg-teal-50', 'dark:bg-teal-950',
+      'bg-indigo-50', 'dark:bg-indigo-950'
+    );
     if (tabId === 'pps') {
-      document.body.classList.remove('bg-slate-50', 'dark:bg-slate-950');
       document.body.classList.add('bg-teal-50', 'dark:bg-teal-950');
+    } else if (tabId === 'documentacion') {
+      document.body.classList.add('bg-indigo-50', 'dark:bg-indigo-950');
     } else {
-      document.body.classList.remove('bg-teal-50', 'dark:bg-teal-950');
       document.body.classList.add('bg-slate-50', 'dark:bg-slate-950');
     }
 
