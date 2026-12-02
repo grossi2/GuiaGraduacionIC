@@ -1,0 +1,68 @@
+/* ==========================================================================
+   Estilos complementarios — Guía de Trabajo de Graduación (IC · FACET-UNT)
+   Paleta inspirada en FACET-UNT (#2476bf) con modo claro por defecto y oscuro.
+   ========================================================================== */
+
+:root {
+  --facet-blue: #2476bf;
+  --facet-blue-dark: #164e87;
+  --facet-blue-soft: #eaf3fb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar discreta para el stepper horizontal en móvil */
+.roadmap-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.roadmap-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.roadmap-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+/* Animación suave al cambiar de etapa */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stage-panel-enter {
+  animation: fadeSlideUp 0.22s ease-out;
+}
+
+/* Checkbox personalizado accesible */
+.custom-check:checked + span {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+/* Highlight de resultados de búsqueda */
+.search-hit-ring {
+  box-shadow: 0 0 0 2px #2476bf;
+}
+
+/* Impresión limpia (si un alumno imprime el checklist o una plantilla) */
+@media print {
+  header,
+  #wizardSection,
+  #searchBarWrapper,
+  #toastNotification,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

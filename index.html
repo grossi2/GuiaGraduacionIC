@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de Trabajo de Graduación · Ingeniería en Computación (FACET – UNT)</title>
+  <meta name="description" content="Guía visual e interactiva (no oficial) del proceso de Trabajo de Graduación para estudiantes de Ingeniería en Computación — FACET UNT." />
+
+  <!-- Tailwind CSS (CDN para mantenimiento cero-build en servidor estático) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            facet: {
+              50: '#eff6fc',
+              100: '#dcecf9',
+              200: '#b9daf3',
+              300: '#89c0ea',
+              400: '#539fde',
+              500: '#2476bf',
+              600: '#1d62a3',
+              700: '#164e87',
+              800: '#134170',
+              900: '#12375c',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Aplicar tema guardado antes del render (claro por defecto) -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('guia_tg_ic_theme');
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200">
+
+  <!-- =========================================================
+       BANNER COMPACTO DE AVISO NO OFICIAL
+       ========================================================= -->
+  <div class="bg-amber-50 dark:bg-amber-950/60 border-b border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-xs">
+    <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-center gap-2 text-center">
+      <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-amber-200/90 dark:bg-amber-800 text-amber-900 dark:text-amber-100 font-bold text-[10px] shrink-0">!</span>
+      <span>
+        <strong>Guía no oficial (sin aval FACET–UNT):</strong> ayuda orientativa; rige siempre el Reglamento Oficial.
+      </span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       HEADER STICKY CON PESTAÑAS + BUSCADOR + SWITCH CLARO/OSCURO
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Marca -->
+      <button type="button" data-tab="resumen" class="tab-nav-trigger flex items-center gap-2.5 group text-left cursor-pointer">
+        <div class="w-9 h-9 rounded-xl bg-facet-500 text-white flex items-center justify-center shadow-sm group-hover:bg-facet-600 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"></path>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Guía de Graduación <span class="text-facet-500 dark:text-facet-400">IC</span>
+          </div>
+          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            Proceso de Ingenierización · FACET – UNT
+          </div>
+        </div>
+      </button>
+
+      <!-- Buscador + Tema -->
+      <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <div id="searchBarWrapper" class="relative flex-1 sm:w-64 md:w-72">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="globalSearchInput"
+            type="search"
+            placeholder="Buscar: prórroga, Anexo I, jurado, videos..."
+            autocomplete="off"
+            class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-facet-500"
+          />
+          <!-- Dropdown de resultados instantáneos -->
+          <div id="searchResultsBox" class="hidden absolute right-0 left-0 sm:left-auto sm:w-96 mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl overflow-hidden z-50 max-h-96 overflow-y-auto"></div>
+        </div>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          title="Cambiar tema claro / oscuro"
+          aria-label="Cambiar tema claro u oscuro"
+          class="w-9 h-9 shrink-0 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-amber-300 transition cursor-pointer"
+        >
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Botonera de Pestañas (Tabs) — Desktop y Móvil -->
+    <div class="border-t border-slate-100 dark:border-slate-800/90 bg-slate-50/70 dark:bg-slate-950/50 overflow-x-auto roadmap-scroll">
+      <nav id="mainTabsNav" role="tablist" aria-label="Secciones de la guía" class="max-w-6xl mx-auto px-4 py-1.5 flex items-center gap-1.5 whitespace-nowrap">
+        <button type="button" role="tab" data-tab="resumen" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+          <span>⚡</span><span>Inicio</span>
+        </button>
+        <button type="button" role="tab" data-tab="roadmap" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+          <span>🗺️</span><span>7 Etapas</span>
+        </button>
+        <button type="button" role="tab" data-tab="excepciones" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+          <span>⚠️</span><span>Excepciones</span>
+        </button>
+        <button type="button" role="tab" data-tab="formato" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+          <span>📐</span><span>Formato</span>
+        </button>
+        <button type="button" role="tab" data-tab="plantillas" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+          <span>✉️</span><span>Plantillas</span>
+        </button>
+        <button type="button" role="tab" data-tab="defensas" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+          <span>🎬</span><span>Defensas</span>
+        </button>
+        <button type="button" role="tab" data-tab="pps" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+          <span>💼</span><span>PPS</span>
+        </button>
+        <button type="button" role="tab" data-tab="documentacion" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+          <span>📄</span><span>Anexos y Webs</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio" class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- =========================================================
+         PESTAÑA 1: INICIO (HERO + ASISTENTE + RESUMEN ANIMADO)
+         ========================================================= -->
+    <div data-tab-panel="resumen" class="tab-panel space-y-8">
+      <!-- HERO + PROCESO DE INGENIERIZACIÓN + BARRA DE PROGRESO -->
+      <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-facet-800 via-facet-600 to-facet-500 text-white p-6 sm:p-9 shadow-lg">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold tracking-wide">
+              <span>⚡ Proceso de Ingenierización</span>
+              <span class="opacity-60">•</span>
+              <span>FACET – UNT · Reglamento 2015</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Tu Trabajo de Graduación, paso a paso y sin perderte
+            </h1>
+
+            <p class="text-sm sm:text-base text-blue-100 max-w-2xl leading-relaxed">
+              Elegí una pestaña arriba para ver exactamente qué te toca hacer hoy, qué hace tu Tutor, el Jurado o la Facultad, y consultá los enlaces y modelos oficiales.
+            </p>
+          </div>
+
+          <!-- Tarjeta visual: Barra de Progreso de Ingenierización -->
+          <div class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 space-y-3.5 shadow-inner">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-blue-200">Progreso personal</div>
+                <div class="text-sm sm:text-base font-extrabold text-white">⚡ Proceso de Ingenierización</div>
+              </div>
+              <div class="text-right">
+                <span id="overallProgressPct" class="text-2xl font-black text-amber-300 tabular-nums">0%</span>
+              </div>
+            </div>
+
+            <!-- Barra animada con gradiente -->
+            <div class="space-y-2">
+              <div class="w-full h-3.5 rounded-full bg-black/30 p-0.5 overflow-hidden">
+                <div id="overallProgressBar" class="h-full bg-gradient-to-r from-sky-300 via-emerald-300 to-amber-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <!-- Hitos gráficos debajo de la barra -->
+              <div id="heroMilestonesBar" class="grid grid-cols-7 gap-1 text-center text-[11px]">
+                <!-- Renderizado por app.js -->
+              </div>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between text-[11px] text-blue-200 border-t border-white/15">
+              <span id="ingeniarizacionStatusLabel" class="font-semibold text-emerald-200">🎯 ¡Listo para arrancar!</span>
+              <button id="resetProgressBtn" type="button" class="underline hover:text-white cursor-pointer">Reiniciar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decoración geométrica sutil -->
+        <div class="pointer-events-none absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-white/10 blur-2xl"></div>
+      </section>
+
+      <!-- RESUMEN EXPRESS VISUAL CON FOCO DINÁMICO ANIMADO -->
+      <section id="resumen-rapido" class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-facet-600 dark:text-facet-400">De un vistazo · Sin vueltas</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              ¿En qué consta el proceso para recibirse?
+            </h2>
+          </div>
+
+          <!-- Controles del foco dinámico -->
+          <div class="flex items-center gap-1.5">
+            <button id="quickPrevBtn" type="button" title="Paso anterior" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold cursor-pointer">◀</button>
+            <button id="quickPlayPauseBtn" type="button" class="px-3 h-8 rounded-lg border border-facet-200 dark:border-facet-700 bg-facet-50 dark:bg-facet-900/50 text-facet-700 dark:text-facet-200 text-xs font-bold cursor-pointer">⏸️ Pausar</button>
+            <button id="quickNextBtn" type="button" title="Paso siguiente" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold cursor-pointer">▶</button>
+          </div>
+        </div>
+
+        <!-- Barra de foco en vivo (se mueve paso a paso) -->
+        <div id="quickSpotlightBar" class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-facet-300 dark:border-facet-700 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <!-- Renderizado por app.js -->
+        </div>
+
+        <div id="quickOverviewGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3">
+          <!-- Renderizado por app.js -->
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PESTAÑA 2: HOJA DE RUTA VISUAL (7 ETAPAS)
+         ========================================================= -->
+    <div data-tab-panel="roadmap" class="tab-panel hidden">
+      <section id="roadmap" class="space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-facet-600 dark:text-facet-400">Mapa completo del proceso</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Hoja de ruta en 7 etapas
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Tocá cualquier etapa para ver qué hacés vos, qué hace tu Tutor, qué hace la facultad y tildar tu checklist.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-facet-500"></span> Actual</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Completa</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600"></span> Pendiente</span>
+          </div>
+        </div>
+
+        <!-- Stepper gráfico horizontal -->
+        <div class="roadmap-scroll overflow-x-auto pb-2">
+          <div id="roadmapStepper" class="flex items-stretch gap-2.5 min-w-[760px] lg:min-w-0 lg:grid lg:grid-cols-7">
+            <!-- Renderizado dinámicamente por app.js -->
+          </div>
+        </div>
+
+        <!-- Panel de detalle de la etapa seleccionada -->
+        <div id="stageDetailPanel" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-sm">
+          <!-- Renderizado dinámicamente por app.js -->
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PESTAÑA 3: DOCUMENTACIÓN OFICIAL Y ANEXOS
+         ========================================================= -->
+    <div data-tab-panel="documentacion" class="tab-panel hidden">
+      <section id="documentacion" class="space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-facet-600 dark:text-facet-400">Fuentes oficiales FACET – UNT</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Reglamento, Anexos y Webs oficiales
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Todos los enlaces apuntan directamente al sitio oficial de la carrera. <strong>Son modelos y documentos de referencia:</strong> consultá siempre en la web oficial o con el Encargado si se modificaron o si se publicó algún cambio vigente.
+          </p>
+        </div>
+
+        <div id="documentsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Renderizado por app.js -->
+        </div>
+
+        <!-- Cómo se firman digitalmente los Anexos en la práctica -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">✍️</span>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">¿Cómo se firman hoy los Anexos y notas?</h3>
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 list-disc pl-5">
+            <li><strong>Herramienta más usada (multi-firmante):</strong> subir el PDF a <a href="https://smallpdf.com" target="_blank" rel="noopener noreferrer" class="text-facet-600 dark:text-facet-400 font-semibold underline">Smallpdf</a> / <a href="https://sign.com" target="_blank" rel="noopener noreferrer" class="text-facet-600 dark:text-facet-400 font-semibold underline">Sign.com</a>, agregar los correos de todos los firmantes (alumnos, tutor y/o jurados) y al finalizar les llega el PDF firmado a todos.</li>
+            <li><strong>Alternativa por correo:</strong> firmar el PDF/DOCX de forma secuencial y reenviarlo adjunto al siguiente firmante.</li>
+            <li><strong>Sistema institucional en prueba piloto:</strong> la facultad está probando <strong>Firmas FACET</strong> (basado en <em>Documenso</em>, en <code>documentos.facet.unt.edu.ar</code>) para centralizar la firma de actas y Anexos de TG.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PESTAÑA 5: EXCEPCIONES Y CASOS BORDE
+         ========================================================= -->
+    <div data-tab-panel="excepciones" class="tab-panel hidden">
+      <section id="excepciones" class="space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-facet-600 dark:text-facet-400">¿Surgió un imprevisto?</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Excepciones y casos especiales
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Qué hacer si se venció un plazo, si te observaron el seminario, si trabajás en una empresa o si hacés el proyecto con otra carrera.
+            </p>
+          </div>
+
+          <div id="exceptionFilters" class="flex flex-wrap gap-1.5">
+            <!-- Filtros generados por app.js -->
+          </div>
+        </div>
+
+        <div id="exceptionsList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Renderizado por app.js -->
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PESTAÑA 6: CHECKLIST DE FORMATO DEL INFORME FINAL
+         ========================================================= -->
+    <div data-tab-panel="formato" class="tab-panel hidden">
+      <section id="formato" class="space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-facet-600 dark:text-facet-400">Apartado 4 del Reglamento</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Checklist de formato del Informe Final
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              El Encargado revisa estas pautas antes de liberar el Anexo IV. Tildá cada punto antes de imprimir o mandar tu PDF final.
+            </p>
+          </div>
+          <span id="formatProgressBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-facet-50 dark:bg-facet-900/50 text-facet-700 dark:text-facet-300 border border-facet-200 dark:border-facet-800">
+            0 / 12 verificados
+          </span>
+        </div>
+
+        <div id="formatChecklistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Renderizado por app.js -->
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PESTAÑA 7: PLANTILLAS DE CORREOS, NOTAS Y CARTEL
+         ========================================================= -->
+    <div data-tab-panel="plantillas" class="tab-panel hidden">
+      <section id="plantillas" class="space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-facet-600 dark:text-facet-400">Listos para copiar y adaptar</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Modelos de correos, notas y carteles
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Podés copiarlos tal cual o completar tus datos abajo para que se rellenen solos antes de copiar.
+            </p>
+            <p class="text-xs text-amber-800 dark:text-amber-300 mt-1.5 font-medium">
+              ⚠️ Aclaración: estos textos son modelos orientativos. Antes de presentarlos, consultá con tu Tutor o en la web oficial de la carrera si no se modificaron o si se publicó algún cambio.
+            </p>
+          </div>
+
+          <button
+            id="toggleAutofillBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold text-facet-600 dark:text-facet-400 transition cursor-pointer"
+          >
+            ✏️ Completar mis datos automáticamente
+          </button>
+        </div>
+
+        <!-- Barra opcional de autocompletado -->
+        <div id="autofillPanel" class="hidden bg-white dark:bg-slate-900 border border-facet-200 dark:border-facet-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Tu Nombre y Apellido</label>
+              <input id="tplInputAlumno" type="text" placeholder="Ej. Juan Pérez" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-facet-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">CX / Libreta Universitaria</label>
+              <input id="tplInputCx" type="text" placeholder="Ej. 1234567" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-facet-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Título del Trabajo</label>
+              <input id="tplInputTitulo" type="text" placeholder="Ej. Sistema de monitoreo..." class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-facet-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Nombre del Tutor</label>
+              <input id="tplInputTutor" type="text" placeholder="Ej. Ing. María Gómez" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-facet-500" />
+            </div>
+          </div>
+        </div>
+
+        <div id="templatesGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Renderizado por app.js -->
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PESTAÑA 8: PRESENTACIONES ANTERIORES (YOUTUBE)
+         ========================================================= -->
+    <div data-tab-panel="defensas" class="tab-panel hidden">
+      <section id="defensas" class="space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-facet-600 dark:text-facet-400">Canal oficial de la carrera · Referencias reales</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Presentaciones y defensas anteriores
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              Mirá cómo exponen otros graduados, cuánto duran las defensas y qué preguntas suele hacer el Jurado.
+            </p>
+          </div>
+
+          <a
+            id="defensesPlaylistLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow-sm transition inline-flex items-center gap-2"
+          >
+            <span>▶️</span>
+            <span>Ver playlist completa (60+ defensas) ↗</span>
+          </a>
+        </div>
+
+        <!-- Grilla de videos de referencia -->
+        <div id="defensesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Renderizado por app.js -->
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PESTAÑA 9: PRÁCTICA PROFESIONAL SUPERVISADA (PPS)
+         ========================================================= -->
+    <div data-tab-panel="pps" class="tab-panel hidden">
+      <section id="ppsSection" class="space-y-6 rounded-3xl p-5 sm:p-8 bg-teal-50/80 dark:bg-teal-950/30 border border-teal-200/90 dark:border-teal-900/70 shadow-sm">
+        <!-- Renderizado dinámicamente por app.js -->
+      </section>
+    </div>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 py-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <div class="space-y-0.5">
+          <div>
+            <strong class="text-slate-700 dark:text-slate-200">Guía de Trabajo de Graduación · Ingeniería en Computación</strong>
+            <span class="mx-1.5">·</span>
+            <span>FACET – UNT / DEEC</span>
+          </div>
+          <div class="text-[11px] text-slate-400 dark:text-slate-500">
+            Elaborado por Mg. Ing. Guillermo Rossi · Cátedra de Ingeniería en Software
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a id="footerLinkReglamento" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-facet-500 underline">Reglamento PDF</a>
+          <a id="footerLinkReglamentos" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-facet-500 underline">Reglamentos FACET</a>
+          <a id="footerLinkModelos" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-facet-500 underline">Modelos y Anexos</a>
+          <a id="footerLinkAutoridades" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-facet-500 underline">Autoridades y Comisión</a>
+          <a id="footerLinkDocentes" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-facet-500 underline">Docentes</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast flotante de confirmación (copiado, guardado, etc.) -->
+  <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-xl"></div>
+
+  <!-- Scripts (sin bundler, orden explícito + versión de caché) -->
+  <script src="js/data.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
+</body>
+</html>
