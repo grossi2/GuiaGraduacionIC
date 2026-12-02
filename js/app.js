@@ -222,19 +222,19 @@
       const isDocs = btn.dataset.tab === 'documentacion';
       btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
       if (isActive) {
-        const activeBg = isPps
-          ? 'bg-teal-600 text-white shadow-sm'
+        const activeCls = isPps
+          ? 'bg-teal-600 text-white border-teal-600 shadow-sm ring-2 ring-teal-500/30'
           : isDocs
-          ? 'bg-indigo-600 text-white shadow-sm'
-          : 'bg-facet-500 text-white shadow-sm';
-        btn.className = `tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 ${activeBg}`;
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm ring-2 ring-indigo-500/30'
+          : 'bg-facet-600 text-white border-facet-600 shadow-sm ring-2 ring-facet-500/30';
+        btn.className = `tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer flex items-center gap-1.5 ${activeCls}`;
       } else {
         const idleCls = isPps
-          ? 'text-teal-700 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/40 hover:bg-teal-100 dark:hover:bg-teal-900/60'
+          ? 'bg-teal-100 dark:bg-teal-950/60 text-teal-900 dark:text-teal-200 border-teal-300 dark:border-teal-800 hover:bg-teal-200/80 dark:hover:bg-teal-900/70'
           : isDocs
-          ? 'text-indigo-700 dark:text-indigo-300 bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/60'
-          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800';
-        btn.className = `tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5 ${idleCls}`;
+          ? 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-900 dark:text-indigo-200 border-indigo-300 dark:border-indigo-800 hover:bg-indigo-200/80 dark:hover:bg-indigo-900/70'
+          : 'bg-facet-100/85 dark:bg-facet-900/45 text-facet-800 dark:text-facet-200 border-facet-200 dark:border-facet-800 hover:bg-facet-200/75 dark:hover:bg-facet-800/70';
+        btn.className = `tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer flex items-center gap-1.5 ${idleCls}`;
       }
     });
 
