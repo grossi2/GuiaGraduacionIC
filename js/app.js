@@ -231,6 +231,14 @@
       }
     });
 
+    if (tabId === 'pps') {
+      document.body.classList.remove('bg-slate-50', 'dark:bg-slate-950');
+      document.body.classList.add('bg-teal-50', 'dark:bg-teal-950');
+    } else {
+      document.body.classList.remove('bg-teal-50', 'dark:bg-teal-950');
+      document.body.classList.add('bg-slate-50', 'dark:bg-slate-950');
+    }
+
     if (tabId === 'resumen' && state.quickAutoPlay) {
       startQuickSpotlight();
     } else {
@@ -1392,18 +1400,18 @@
       .join('');
 
     container.innerHTML = `
-      <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="rounded-2xl p-6 bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 text-white shadow-md flex flex-wrap items-end justify-between gap-4">
         <div class="max-w-3xl">
-          <span class="text-xs font-bold uppercase tracking-wider text-facet-600 dark:text-facet-400">Ingeniería en Computación · FACET – UNT</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Práctica Profesional Supervisada (PPS)
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-teal-50 text-xs font-bold uppercase tracking-wider">Ingeniería en Computación · FACET – UNT</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-2">
+            💼 Práctica Profesional Supervisada (PPS)
           </h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+          <p class="text-sm text-teal-50/95 mt-1.5 leading-relaxed">
             ${escapeHtml(pps.summary)}
           </p>
         </div>
         <a href="${escapeHtml(getOfficialUrl('ppsReglamento'))}" target="_blank" rel="noopener noreferrer"
-           class="px-4 py-2.5 rounded-xl bg-facet-500 hover:bg-facet-600 text-white text-xs sm:text-sm font-bold shadow-sm transition shrink-0">
+           class="px-4 py-2.5 rounded-xl bg-white hover:bg-teal-50 text-teal-800 text-xs sm:text-sm font-bold shadow-sm transition shrink-0">
           📄 Reglamento PPS Oficial (PDF) ↗
         </a>
       </div>

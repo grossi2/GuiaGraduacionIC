@@ -57,6 +57,8 @@ window.GUIA_DATA = {
         'https://www.facet.unt.edu.ar/deec/',
       youtubePlaylist:
         'https://www.youtube.com/playlist?list=PLtshdD_Ve2ZQwlnUi3jk8dPDxLp4N0dsz',
+      catedraIngSoft:
+        'https://catedras.facet.unt.edu.ar/ingsoftware/',
     },
   },
 
@@ -590,6 +592,14 @@ window.GUIA_DATA = {
       format: 'Web oficial FACET – UNT',
       description: 'Novedades, horarios, laboratorios y avisos oficiales de la carrera en la FACET – UNT.',
       urlKey: 'sitioCarrera',
+    },
+    {
+      id: 'doc-catedra-ingsoft',
+      badge: 'Cátedra',
+      title: 'Cátedra de Ingeniería en Software',
+      format: 'Web oficial FACET – UNT',
+      description: 'Sitio oficial de la Cátedra de Ingeniería en Software (DEEC · FACET – UNT).',
+      urlKey: 'catedraIngSoft',
     },
   ],
 
