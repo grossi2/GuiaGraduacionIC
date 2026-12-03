@@ -914,6 +914,14 @@ window.GUIA_DATA = {
       role: 'Jurado',
       roleDetail: 'Jurado: L. Nieto Peñalver, G. Giori y Mag. Ing. Guillermo Rossi',
     },
+    {
+      id: 'dhurai7x8YA',
+      title: 'Banco Óptico Simulado (BancOpS)',
+      authors: 'Gerónimo Vargas Herrera',
+      duration: '39:42',
+      role: 'Jurado',
+      roleDetail: 'Jurado: N. Majorel Padilla, G. Giori y Mag. Ing. Guillermo Rossi',
+    },
   ],
 
   templates: [

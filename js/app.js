@@ -1145,7 +1145,7 @@
 
     grid.innerHTML = DATA.pastDefenses
       .map((vid) => {
-        const ytUrl = `https://www.youtube.com/watch?v=${vid.id}&list=PLtshdD_Ve2ZQwlnUi3jk8dPDxLp4N0dsz`;
+        const ytUrl = `https://www.youtube.com/watch?v=${vid.id}`;
         const thumbUrl = `https://i.ytimg.com/vi/${vid.id}/hqdefault.jpg`;
 
         return `
