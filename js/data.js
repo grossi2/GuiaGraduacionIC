@@ -256,13 +256,13 @@ window.GUIA_DATA = {
       responsables: {
         alumno: [
           'Avanzar con el desarrollo y preparar la presentación del seminario con el visto bueno del Tutor.',
-          'Coordinar día y horario con los 3 miembros del Jurado y con el Tutor.',
-          'Publicitar la presentación mediante carteles pegados en los transparentes del DEEC.',
-          'Exponer el avance y firmar el Anexo III al finalizar.',
+          'Coordinar día y horario con los 3 miembros del Jurado y con el Tutor (por correo; puede ser virtual por Google Meet o presencial).',
+          'Publicitar la presentación (invitación de Calendar/Meet o carteles en los transparentes del DEEC si es presencial).',
+          'Luego de exponer, completar el Anexo III (título, datos/DNI, Tutor, Jurado y fecha), firmarlo y enviarlo en PDF al Tutor y a los 3 Jurados para sus firmas — idealmente online con firma digital (ej. Smallpdf / Sign.com).',
         ],
         tutor: [
           'Dar su consentimiento cuando el grado de avance sea suficiente para el seminario.',
-          'Solicitar con anticipación la carpeta del Trabajo de Graduación para llevarla el día del seminario y completar el Anexo III.',
+          'Acompañar la exposición, revisar y firmar el Anexo III en PDF que envía el alumno.',
           'Si queda "Aprobado con observaciones", controlar que se cumplan antes de la entrega final. Si queda "Desaprobado", verificar correcciones y definir cuándo fijar nueva fecha.',
         ],
         institucional: [
@@ -283,11 +283,11 @@ window.GUIA_DATA = {
         { id: 'c4-1', text: 'Tengo el visto bueno del Tutor para rendir el Seminario de Avance.' },
         { id: 'c4-2', text: 'Coordiné por correo fecha y horario con Tutor y Jurado (puede ser virtual por Google Meet o presencial).' },
         { id: 'c4-3', text: 'Envié invitación de Calendar/Meet (o reservé aula y difundí en el DEEC si es presencial).' },
-        { id: 'c4-4', text: 'El Tutor envió/gestionó el Anexo III en PDF con la fecha del seminario para las firmas del Jurado y Alumno(s).' },
+        { id: 'c4-4', text: 'Luego del seminario, completé y envié el Anexo III en PDF (idealmente online con firma digital, ej. Smallpdf / Sign.com) para que lo firmen Tutor y los 3 Jurados.' },
         { id: 'c4-5', text: 'Aprobé el Seminario y verifiqué que pasen al menos 60 días corridos antes de pedir la mesa final.' },
       ],
       tips: [
-        'En la práctica actual el Seminario de Avance se coordina por correo y frecuentemente se realiza por Google Meet (o presencial). Al finalizar, el Tutor es quien envía el Anexo III en PDF con la fecha del seminario para que lo firmen los jurados y alumnos.',
+        '¡Clave práctica! Apenas terminás el Seminario de Avance, completá vos el Anexo III con tus datos/DNI, Tutor, Jurado y fecha, y mandalo en PDF a firmar online (ej. Smallpdf / Sign.com) a tu Tutor y a los 3 Jurados: así todos firman rápido y no queda colgado en correos sueltos.',
         'No dejes el Seminario para el final: tienen que pasar al menos 60 días corridos entre el Seminario de Avance y el pedido de mesa examinadora.',
         'Si el Seminario resulta desaprobado (observaciones de fondo), para la nueva fecha hay que adjuntar una copia nueva en blanco del Anexo III.',
       ],
