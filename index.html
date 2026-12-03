@@ -142,6 +142,9 @@
         <button type="button" role="tab" data-tab="pps" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
           <span>💼</span><span>PPS</span>
         </button>
+        <button type="button" role="tab" data-tab="titulo" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+          <span>🎓</span><span>Título</span>
+        </button>
         <button type="button" role="tab" data-tab="documentacion" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
           <span>📄</span><span>Anexos y Webs</span>
         </button>
@@ -452,10 +455,19 @@
     </div>
 
     <!-- =========================================================
-         PESTAÑA 9: PRÁCTICA PROFESIONAL SUPERVISADA (PPS)
+         PESTAÑA: PRÁCTICA PROFESIONAL SUPERVISADA (PPS)
          ========================================================= -->
     <div data-tab-panel="pps" class="tab-panel hidden">
       <section id="ppsSection" class="space-y-6 rounded-3xl p-5 sm:p-8 bg-teal-100/85 dark:bg-teal-950/65 border-2 border-teal-300 dark:border-teal-800 shadow-md">
+        <!-- Renderizado dinámicamente por app.js -->
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PESTAÑA: TRÁMITE DE TÍTULO (RECIÉN GRADUADO FACET – UNT)
+         ========================================================= -->
+    <div data-tab-panel="titulo" class="tab-panel hidden">
+      <section id="tituloSection" class="space-y-6 rounded-3xl p-5 sm:p-8 bg-amber-100/80 dark:bg-amber-950/55 border-2 border-amber-300 dark:border-amber-800 shadow-md">
         <!-- Renderizado dinámicamente por app.js -->
       </section>
     </div>
@@ -493,7 +505,7 @@
   <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-xl"></div>
 
   <!-- Scripts (sin bundler, orden explícito + versión de caché) -->
-  <script src="js/data.js?v=12"></script>
-  <script src="js/app.js?v=12"></script>
+  <script src="js/data.js?v=13"></script>
+  <script src="js/app.js?v=13"></script>
 </body>
 </html>

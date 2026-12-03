@@ -59,6 +59,12 @@ window.GUIA_DATA = {
         'https://www.youtube.com/playlist?list=PLtshdD_Ve2ZQwlnUi3jk8dPDxLp4N0dsz',
       catedraIngSoft:
         'https://catedras.facet.unt.edu.ar/ingsoftware/',
+      tramiteTitulo:
+        'https://www.facet.unt.edu.ar/recien-graduado-tramites/',
+      libreDeudaBib:
+        'https://bibliotecafacet.com.ar/libredeuda/',
+      consultaTitulos:
+        'https://w3.unt.edu.ar/consultatitulos/',
     },
   },
 
@@ -869,6 +875,76 @@ window.GUIA_DATA = {
         title: 'Solicitud de validación de trabajo como PPS',
         format: 'Google Doc oficial',
         urlKey: 'ppsValidacion',
+      },
+    ],
+  },
+
+  titulo: {
+    summary:
+      'Una vez que defendiste tu Trabajo de Graduación y tenés el 100% del plan de estudios cargado en SIU-Guaraní, estos son los pasos oficiales en la FACET – UNT para tramitar tu Diploma de Grado, Constancia de Título en Trámite y Certificado Analítico.',
+    highlights: [
+      { icon: '✅', label: 'Requisito inicial', value: '100% cargado en SIU-Guaraní' },
+      { icon: '✉️', label: 'Dpto. Egresados', value: 'egresadosfacet@herrera.unt.edu.ar' },
+      { icon: '⏱️', label: 'Control de legajo', value: 'Hasta 15 días hábiles' },
+      { icon: '📚', label: 'Biblioteca (Res. 1913/19)', value: 'Libre Deuda + PDF del TG' },
+    ],
+    steps: [
+      {
+        number: 1,
+        when: 'Antes de escribir a Egresados',
+        title: 'Controlá el 100% y tus Datos Censales en SIU-Guaraní',
+        what: 'Verificá que figure el 100% de la carrera aprobada (incluyendo TG, PPS e Inglés). Actualizá tus datos censales: Apellido y Nombre exactos como en el Acta de Nacimiento, DNI, domicilio completo, email, teléfonos y datos del colegio secundario (si tu colegio no figura en el SIU, avisá por mail).',
+      },
+      {
+        number: 2,
+        when: 'Inicio del trámite',
+        title: 'Enviá DNI y Acta de Nacimiento a Egresados',
+        what: 'Mandá un correo a egresadosfacet@herrera.unt.edu.ar (con nombre completo, DNI, carrera y teléfono) adjuntando en PDF a color (escaneado o foto legible): 1) DNI frente y dorso, y 2) Acta de Nacimiento legalizada y actualizada (antigüedad no mayor a 6 meses, frente y dorso).',
+      },
+      {
+        number: 3,
+        when: 'Demora aprox.: hasta 15 días hábiles',
+        title: 'Control de actas de examen y legajo',
+        what: 'El personal del Departamento de Egresados revisa tus actas de examen y legajo académico. Al finalizar, se contactan con vos por correo electrónico para indicarte cómo continuar.',
+      },
+      {
+        number: 4,
+        when: 'Al recibir respuesta de Egresados',
+        title: 'Libre Deuda de Biblioteca + Depósito Digital del TG',
+        what: 'No debés adeudar libros. Enviá el PDF final de tu Trabajo de Graduación junto con la Licencia de Depósito (Res. 1913/19) a biblcet@herrera.unt.edu.ar con copia al Director de Carrera, y completá el formulario online en bibliotecafacet.com.ar/libredeuda/.',
+      },
+      {
+        number: 5,
+        when: 'Cuando te lo indique Egresados',
+        title: 'Pago de aranceles en Tesorería FACET',
+        what: 'Aboná el arancel de Solicitud de Diploma de Grado en Tesorería de la Facultad (Block 3, Planta Baja, lunes a viernes de 9:00 a 12:00 hs). Consultá siempre el importe actualizado en la web oficial de FACET antes de acercarte.',
+      },
+      {
+        number: 6,
+        when: 'Seguimiento online',
+        title: 'Seguí el estado de tu Diploma en UNT',
+        what: 'Una vez iniciado el expediente, podés consultar en qué etapa se encuentra tu título ingresando al sistema oficial de Consulta de Títulos de la UNT (w3.unt.edu.ar/consultatitulos/).',
+      },
+    ],
+    docs: [
+      {
+        badge: 'Guía Oficial FACET',
+        title: 'Recién Graduado — Trámites de Título',
+        format: 'Web oficial FACET – UNT (requisitos y aranceles vigentes)',
+        urlKey: 'tramiteTitulo',
+        highlight: true,
+      },
+      {
+        badge: 'Paso 4 · Biblioteca',
+        title: 'Formulario de Libre Deuda de Biblioteca',
+        format: 'bibliotecafacet.com.ar/libredeuda/',
+        urlKey: 'libreDeudaBib',
+      },
+      {
+        badge: 'Paso 6 · Seguimiento',
+        title: 'Consulta de Estado del Trámite de Título (UNT)',
+        format: 'w3.unt.edu.ar/consultatitulos/',
+        urlKey: 'consultaTitulos',
       },
     ],
   },

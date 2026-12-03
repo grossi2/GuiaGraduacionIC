@@ -28,6 +28,7 @@
     'plantillas',
     'defensas',
     'pps',
+    'titulo',
   ];
 
   let state = {
@@ -219,11 +220,14 @@
     document.querySelectorAll('#mainTabsNav .tab-btn').forEach((btn) => {
       const isActive = btn.dataset.tab === tabId;
       const isPps = btn.dataset.tab === 'pps';
+      const isTitulo = btn.dataset.tab === 'titulo';
       const isDocs = btn.dataset.tab === 'documentacion';
       btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
       if (isActive) {
         const activeCls = isPps
           ? 'bg-teal-600 text-white border-teal-600 shadow-sm ring-2 ring-teal-500/30'
+          : isTitulo
+          ? 'bg-amber-600 text-white border-amber-600 shadow-sm ring-2 ring-amber-500/30'
           : isDocs
           ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm ring-2 ring-indigo-500/30'
           : 'bg-facet-600 text-white border-facet-600 shadow-sm ring-2 ring-facet-500/30';
@@ -231,6 +235,8 @@
       } else {
         const idleCls = isPps
           ? 'bg-teal-100 dark:bg-teal-950/60 text-teal-900 dark:text-teal-200 border-teal-300 dark:border-teal-800 hover:bg-teal-200/80 dark:hover:bg-teal-900/70'
+          : isTitulo
+          ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-800 hover:bg-amber-200/80 dark:hover:bg-amber-900/70'
           : isDocs
           ? 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-900 dark:text-indigo-200 border-indigo-300 dark:border-indigo-800 hover:bg-indigo-200/80 dark:hover:bg-indigo-900/70'
           : 'bg-facet-100/85 dark:bg-facet-900/45 text-facet-800 dark:text-facet-200 border-facet-200 dark:border-facet-800 hover:bg-facet-200/75 dark:hover:bg-facet-800/70';
@@ -241,10 +247,13 @@
     document.body.classList.remove(
       'bg-slate-50', 'dark:bg-slate-950',
       'bg-teal-50', 'dark:bg-teal-950',
+      'bg-amber-50', 'dark:bg-amber-950',
       'bg-indigo-50', 'dark:bg-indigo-950'
     );
     if (tabId === 'pps') {
       document.body.classList.add('bg-teal-50', 'dark:bg-teal-950');
+    } else if (tabId === 'titulo') {
+      document.body.classList.add('bg-amber-50', 'dark:bg-amber-950');
     } else if (tabId === 'documentacion') {
       document.body.classList.add('bg-indigo-50', 'dark:bg-indigo-950');
     } else {
@@ -1494,6 +1503,112 @@
   }
 
   /* ------------------------------------------------------------------------
+     Trámite de Título (Recién Graduado FACET – UNT)
+     ------------------------------------------------------------------------ */
+  function renderTitulo() {
+    const container = document.getElementById('tituloSection');
+    if (!container || !DATA.titulo) return;
+    const t = DATA.titulo;
+
+    const highlightsHtml = t.highlights
+      .map(
+        (h) => `
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/80 dark:border-slate-800 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-900/40 text-xl flex items-center justify-center shrink-0">${h.icon}</div>
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400">${escapeHtml(h.label)}</div>
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(h.value)}</div>
+          </div>
+        </div>
+      `
+      )
+      .join('');
+
+    const stepsHtml = t.steps
+      .map(
+        (st) => `
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-amber-200/80 dark:border-slate-800 shadow-sm space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-xl bg-amber-600 text-white text-xs font-extrabold flex items-center justify-center">${st.number}</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200">⏱ ${escapeHtml(st.when)}</span>
+          </div>
+          <h3 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${escapeHtml(st.title)}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(st.what)}</p>
+        </div>
+      `
+      )
+      .join('');
+
+    const docsHtml = t.docs
+      .map((d) => {
+        const url = getOfficialUrl(d.urlKey);
+        const cls = d.highlight
+          ? 'border-amber-500 ring-1 ring-amber-500/20 bg-white dark:bg-slate-900'
+          : 'border-amber-200/80 dark:border-slate-800 bg-white dark:bg-slate-900';
+        return `
+          <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"
+             class="group p-4 rounded-2xl border ${cls} hover:border-amber-500 hover:shadow-md transition flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200">${escapeHtml(d.badge)}</span>
+              <span class="text-slate-400 group-hover:text-amber-600 font-bold text-sm">↗</span>
+            </div>
+            <div class="font-extrabold text-sm text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-300 transition">${escapeHtml(d.title)}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(d.format)}</div>
+          </a>
+        `;
+      })
+      .join('');
+
+    container.innerHTML = `
+      <div class="rounded-2xl p-6 bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 text-white shadow-md flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider">Recién Graduado · FACET – UNT</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-2">
+            🎓 Trámite del Título y Diploma
+          </h2>
+          <p class="text-sm text-amber-50 mt-1.5 leading-relaxed">
+            ${escapeHtml(t.summary)}
+          </p>
+        </div>
+        <a href="${escapeHtml(getOfficialUrl('tramiteTitulo'))}" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-amber-800 text-xs sm:text-sm font-bold shadow-sm transition shrink-0">
+          🏛️ Web Oficial Trámite de Título ↗
+        </a>
+      </div>
+
+      <!-- Datos clave -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        ${highlightsHtml}
+      </div>
+
+      <!-- Paso a paso -->
+      <div class="space-y-3">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-amber-900 dark:text-amber-200">
+          Paso a paso para solicitar tu Diploma y Analítico
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${stepsHtml}
+        </div>
+      </div>
+
+      <!-- Enlaces oficiales -->
+      <div class="space-y-3">
+        <div>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-amber-900 dark:text-amber-200">
+            Enlaces oficiales del trámite (FACET – UNT)
+          </h3>
+          <p class="text-xs text-amber-900/80 dark:text-amber-200/80 mt-0.5">
+            Verificá siempre en la página oficial de Recién Graduados los aranceles y requisitos vigentes al momento de iniciar tu trámite.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          ${docsHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  /* ------------------------------------------------------------------------
      Buscador Global Instantáneo
      ------------------------------------------------------------------------ */
   function buildSearchIndex() {
@@ -1563,6 +1678,15 @@
         subtitle: 'Requisitos (Módulos I–VII), Anexo I/II, firmas, convenios y validación laboral',
         haystack: normalizeText([DATA.pps.summary, DATA.pps.equivalentWork.desc, 'pps practica profesional supervisada 200 horas convenio seguro modulos validar trabajo pasantia'].join(' ')),
         action: () => switchTab('pps', true),
+      });
+    }
+    if (DATA.titulo) {
+      items.push({
+        type: 'Título',
+        title: 'Trámite del Título, Diploma y Analítico (FACET – UNT)',
+        subtitle: 'SIU-Guaraní 100%, Egresados, Acta de Nacimiento, Libre Deuda Biblioteca y Tesorería',
+        haystack: normalizeText([DATA.titulo.summary, 'titulo diploma analitico egresados libre deuda biblioteca siu guarani acta nacimiento tesoreria arancel colacion'].join(' ')),
+        action: () => switchTab('titulo', true),
       });
     }
     return items;
@@ -1678,6 +1802,7 @@
     renderTemplates();
     renderDefenses();
     renderPps();
+    renderTitulo();
     updateOverallProgress();
     switchTab(state.activeTab, false);
   }
